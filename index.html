@@ -3,38 +3,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>btctrl-labs — Open-Source Cryptography, C++20 &amp; Swiss Systems</title>
+  <title>btctrl-labs — Post-Quantum Crypto, C++20 &amp; AI-Assisted Engineering</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body { background: radial-gradient(circle at top, #18181b 0%, #09090b 65%); color: #f4f4f5; min-height: 100vh; padding: 32px 24px; line-height: 1.6; }
-    .container { max-width: 960px; margin: 0 auto; }
-    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; border-bottom: 1px solid #27272a; margin-bottom: 44px; flex-wrap: wrap; gap: 12px; }
-    .logo { font-size: 22px; font-weight: 800; display: flex; align-items: center; gap: 10px; letter-spacing: -0.02em; }
+    .container { max-width: 980px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; border-bottom: 1px solid #27272a; margin-bottom: 40px; flex-wrap: wrap; gap: 12px; }
+    .logo { font-size: 22px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
     .dot { width: 10px; height: 10px; border-radius: 50%; background: #34d399; box-shadow: 0 0 12px #34d399; }
-    .nav-btn { padding: 8px 14px; border-radius: 10px; border: 1px solid #3f3f46; background: rgba(255,255,255,0.05); color: #e4e4e7; text-decoration: none; font-size: 13px; font-weight: 600; transition: 0.15s; }
+    .nav-btn { padding: 8px 14px; border-radius: 10px; border: 1px solid #3f3f46; background: rgba(255,255,255,0.05); color: #e4e4e7; text-decoration: none; font-size: 13px; font-weight: 600; }
     .nav-btn:hover { background: rgba(255,255,255,0.12); border-color: #6366f1; }
-    .hero { text-align: center; margin-bottom: 48px; }
-    .badge-ch { display: inline-block; font-size: 12px; font-family: monospace; color: #34d399; background: rgba(52,211,153,0.1); border: 1px solid rgba(52,211,153,0.3); padding: 4px 12px; border-radius: 999px; margin-bottom: 14px; }
-    .hero h1 { font-size: 38px; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.03em; }
-    .hero p { color: #a1a1aa; font-size: 16px; max-width: 660px; margin: 0 auto; }
-    .section-title { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: #818cf8; font-family: monospace; margin-bottom: 16px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(410px, 1fr)); gap: 20px; margin-bottom: 44px; }
-    .card { background: rgba(24,24,27,0.88); border: 1px solid #27272a; border-radius: 20px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; transition: 0.2s; }
+    .hero { text-align: center; margin-bottom: 44px; }
+    .badge-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .badge-ch { font-size: 12px; font-family: monospace; color: #34d399; background: rgba(52,211,153,0.1); border: 1px solid rgba(52,211,153,0.3); padding: 4px 12px; border-radius: 999px; }
+    .badge-ai { font-size: 12px; font-family: monospace; color: #c7d2fe; background: rgba(99,102,241,0.16); border: 1px solid rgba(99,102,241,0.4); padding: 4px 12px; border-radius: 999px; }
+    .hero h1 { font-size: 36px; font-weight: 800; margin-bottom: 12px; letter-spacing: -0.03em; }
+    .hero p { color: #a1a1aa; font-size: 15.5px; max-width: 700px; margin: 0 auto; }
+    .section-title { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #818cf8; font-family: monospace; margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; margin-bottom: 44px; }
+    .grid-sub { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-bottom: 44px; }
+    .card { background: rgba(24,24,27,0.88); border: 1px solid #27272a; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; transition: 0.2s; }
     .card:hover { border-color: #4f46e5; transform: translateY(-2px); }
+    .sub-card { background: rgba(24,24,27,0.55); border: 1px solid #27272a; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .sub-card:hover { border-color: #3f3f46; background: rgba(24,24,27,0.85); }
     .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
-    .card h2 { font-size: 20px; font-weight: 700; color: #f4f4f5; }
+    .card h2 { font-size: 19px; font-weight: 700; color: #f4f4f5; }
+    .sub-card h3 { font-size: 15px; font-weight: 700; color: #e4e4e7; }
     .status-live { font-size: 11px; font-family: monospace; color: #34d399; background: rgba(52,211,153,0.12); border: 1px solid rgba(52,211,153,0.3); padding: 3px 9px; border-radius: 999px; }
     .status-oss { font-size: 11px; font-family: monospace; color: #a5b4fc; background: rgba(99,102,241,0.15); border: 1px solid rgba(99,102,241,0.35); padding: 3px 9px; border-radius: 999px; }
-    .card p { font-size: 14px; color: #a1a1aa; margin-bottom: 18px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+    .card p { font-size: 13.5px; color: #a1a1aa; margin-bottom: 16px; }
+    .sub-card p { font-size: 12.5px; color: #71717a; margin-bottom: 14px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
     .tag { font-size: 11px; font-family: monospace; color: #d4d4d8; background: #09090b; border: 1px solid #27272a; padding: 3px 8px; border-radius: 6px; }
     .links { display: flex; gap: 10px; flex-wrap: wrap; }
-    .btn-primary { padding: 9px 15px; border-radius: 10px; background: #4f46e5; color: #fff; text-decoration: none; font-size: 13px; font-weight: 600; transition: 0.15s; }
+    .btn-primary { padding: 9px 14px; border-radius: 10px; background: #4f46e5; color: #fff; text-decoration: none; font-size: 13px; font-weight: 600; }
     .btn-primary:hover { background: #6366f1; }
-    .btn-sec { padding: 9px 15px; border-radius: 10px; background: rgba(255,255,255,0.06); border: 1px solid #3f3f46; color: #e4e4e7; text-decoration: none; font-size: 13px; font-weight: 600; }
-    .btn-sec:hover { background: rgba(255,255,255,0.12); }
+    .btn-sec { padding: 9px 14px; border-radius: 10px; background: rgba(255,255,255,0.06); border: 1px solid #3f3f46; color: #e4e4e7; text-decoration: none; font-size: 13px; font-weight: 600; }
     footer { padding-top: 24px; border-top: 1px solid #27272a; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 12px; color: #71717a; }
-    @media (max-width: 500px) { .grid { grid-template-columns: 1fr; } .hero h1 { font-size: 28px; } }
   </style>
 </head>
 <body>
@@ -45,45 +50,33 @@
     </header>
 
     <section class="hero">
-      <div class="badge-ch">Independent Engineering Lab • Switzerland 🇨🇭</div>
+      <div class="badge-row">
+        <span class="badge-ch">Independent Engineering Lab • Switzerland 🇨🇭</span>
+        <span class="badge-ai">✨ Co-Engineered with Google Gemini</span>
+      </div>
       <h1>Zero-Knowledge Systems, Post-Quantum Crypto &amp; C++20</h1>
-      <p>Building lightweight, self-hosted security tools, post-quantum blockchain infrastructure, and practical web applications without bloat or third-party tracking.</p>
+      <p>Building lightweight, self-hosted security tools, post-quantum blockchain infrastructure, and Swiss web applications. Every architecture, cryptographic protocol, and deployment in this lab was crafted together with <strong>Google Gemini</strong> as primary AI coding assistant.</p>
     </section>
-    <div class="section-title">// Featured Engineering Projects</div>
+
+    <div class="section-title">// Flagship Systems &amp; Live Services</div>
     <div class="grid">
       <div class="card">
         <div>
-          <div class="card-top">
-            <h2>QuantumBeam</h2>
-            <span class="status-live">● Live Service</span>
-          </div>
+          <div class="card-top"><h2>QuantumBeam</h2><span class="status-live">● Live Service</span></div>
           <p>Zero-storage encrypted live file transfer engine. Bridges sender and receiver over volatile C++20 RAM pipes with client-side PBKDF2-SHA512 + AES-256-GCM encryption and 1 MB turbo streaming.</p>
-          <div class="tags">
-            <span class="tag">C++20</span>
-            <span class="tag">AES-256-GCM</span>
-            <span class="tag">Zero-Storage</span>
-            <span class="tag">WebCrypto</span>
-          </div>
+          <div class="tags"><span class="tag">C++20</span><span class="tag">AES-256-GCM</span><span class="tag">Zero-Storage</span><span class="tag">WebCrypto</span></div>
         </div>
         <div class="links">
-          <a href="https://quantumbeam.me" target="_blank" class="btn-primary">Launch quantumbeam.me ↗</a>
-          <a href="https://github.com/btctrl/QuantumBeam" target="_blank" class="btn-sec">GitHub Source</a>
+          <a href="https://quantumbeam.me" target="_blank" class="btn-primary">quantumbeam.me ↗</a>
+          <a href="https://github.com/btctrl/QuantumBeam" target="_blank" class="btn-sec">Source</a>
         </div>
       </div>
 
       <div class="card">
         <div>
-          <div class="card-top">
-            <h2>QuantumVault (QXC)</h2>
-            <span class="status-oss">Open Source</span>
-          </div>
+          <div class="card-top"><h2>QuantumVault (QXC)</h2><span class="status-oss">Open Source</span></div>
           <p>Post-Quantum blockchain node, ASIC-resistant memory-hard BLAKE3 CPU miner, embedded block explorer, and cross-platform HD wallet secured by NIST ML-DSA-65 lattice signatures.</p>
-          <div class="tags">
-            <span class="tag">NIST ML-DSA-65</span>
-            <span class="tag">BLAKE3 PoW</span>
-            <span class="tag">liboqs</span>
-            <span class="tag">P2P Mesh</span>
-          </div>
+          <div class="tags"><span class="tag">NIST ML-DSA-65</span><span class="tag">BLAKE3 PoW</span><span class="tag">liboqs</span><span class="tag">P2P Mesh</span></div>
         </div>
         <div class="links">
           <a href="https://github.com/btctrl/QuantumNode" target="_blank" class="btn-primary">QuantumNode ↗</a>
@@ -93,28 +86,55 @@
 
       <div class="card">
         <div>
-          <div class="card-top">
-            <h2>ProofOfBalance</h2>
-            <span class="status-live">● Live Service</span>
-          </div>
+          <div class="card-top"><h2>ProofOfBalance</h2><span class="status-live">● Live Service</span></div>
           <p>Verifiable on-chain balance attestation and crypto tax reporting tool tailored for Swiss regulatory requirements.</p>
-          <div class="tags">
-            <span class="tag">On-Chain Verification</span>
-            <span class="tag">Swiss Compliance</span>
-            <span class="tag">Web App</span>
-          </div>
+          <div class="tags"><span class="tag">On-Chain Proof</span><span class="tag">Swiss Compliance</span><span class="tag">Web App</span></div>
         </div>
         <div class="links">
-          <a href="https://proofofbalance.ch" target="_blank" class="btn-primary">Visit proofofbalance.ch ↗</a>
+          <a href="https://proofofbalance.ch" target="_blank" class="btn-primary">proofofbalance.ch ↗</a>
         </div>
+      </div>
+    </div>
+    <div class="section-title">// EVM Infrastructure &amp; DeFi Automation</div>
+    <div class="grid-sub">
+      <div class="sub-card">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+            <h3>evm-uniswap-swapper</h3>
+            <span class="tag">Polygon • Uniswap V3</span>
+          </div>
+          <p>Asynchronous Python &amp; Web3.py automation engine swapping POL into USDC via Uniswap V3 with dynamic base-fee buffers and 1.0% algorithmic slippage protection.</p>
+        </div>
+        <div><a href="https://github.com/btctrl/evm-uniswap-swapper" target="_blank" style="font-size:12px;color:#a5b4fc;text-decoration:none;font-weight:600;">Inspect Repository ↗</a></div>
+      </div>
+
+      <div class="sub-card">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+            <h3>evm-dex-arb-scanner</h3>
+            <span class="tag">Base • DeFi</span>
+          </div>
+          <p>Real-time cross-DEX price &amp; spread scanner comparing Uniswap V3 QuoterV2 and Aerodrome pools on Base Mainnet using concurrent RPC calls.</p>
+        </div>
+        <div><a href="https://github.com/btctrl/evm-dex-arb-scanner" target="_blank" style="font-size:12px;color:#a5b4fc;text-decoration:none;font-weight:600;">Inspect Repository ↗</a></div>
+      </div>
+
+      <div class="sub-card">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+            <h3>evm-tx-simulator</h3>
+            <span class="tag">EIP-1559 • Security</span>
+          </div>
+          <p>Asynchronous pre-flight transaction simulator and EIP-1559 gas estimator validating smart contract calls via eth_call to prevent on-chain reverts.</p>
+        </div>
+        <div><a href="https://github.com/btctrl/evm-tx-simulator" target="_blank" style="font-size:12px;color:#a5b4fc;text-decoration:none;font-weight:600;">Inspect Repository ↗</a></div>
       </div>
     </div>
 
     <footer>
-      <div>© 2026 <strong>btctrl-labs</strong> • Built in Switzerland 🇨🇭</div>
-      <div><a href="https://github.com/btctrl" target="_blank" style="color:#a1a1aa;text-decoration:none;">https://github.com</a></div>
+      <div>© 2026 <strong>btctrl-labs</strong> • Built in Switzerland 🇨🇭 with <strong>Google Gemini</strong></div>
+      <div><a href="https://github.com/btctrl" target="_blank" style="color:#a1a1aa;text-decoration:none;">https://github.com ↗</a></div>
     </footer>
   </div>
 </body>
 </html>
-
